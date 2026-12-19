@@ -85,9 +85,9 @@ nav .links{display:flex;gap:clamp(14px,2.4vw,34px)}
     <svg viewBox="0 0 100 100" fill="none" stroke="#0A0A0B" stroke-width="5" stroke-linecap="butt"><path d="M50 2v30M50 68v30M2 50h30M68 50h30M16 16l21 21M63 63l21 21M84 16 63 37M37 63 16 84"/></svg>
   </button>
   <div class="tiles">
-    <a class="tile" href="#work" data-f="motion" data-cur="GO"><div class="ph"><img src="img/p01.jpg" alt="쿠키런 × 캐스퍼 Find your brave 키비주얼"></div><p>01 / 2D, 3D MOTION GRAPHICS</p></a>
-    <a class="tile" href="#work" data-f="broadcast" data-cur="GO"><div class="ph quad"><img src="img/h02-1.jpg" alt="닥터지바고 타이틀 스틸"><img src="img/h02-2.jpg" alt="팔아야귀국 방송 화면"><img src="img/h02-3.jpg" alt="신대동여지도 타이틀 스틸"><img src="img/h02-4.jpg" alt="길길이 다시 산다 방송 화면"></div><p>02 / BROADCAST OAP</p></a>
-    <a class="tile" href="#work" data-f="motion" data-cur="GO"><div class="ph"><img src="img/p02.jpg" alt="WAVVE AI 홍보 영상의 수달 리포터"></div><p>03 / AI WORKFLOW</p></a>
+    <a class="tile" href="#work" data-f="motion" data-cur="GO"><div class="ph"><img src="p01.jpg" alt="쿠키런 × 캐스퍼 Find your brave 키비주얼"></div><p>01 / 2D, 3D MOTION GRAPHICS</p></a>
+    <a class="tile" href="#work" data-f="broadcast" data-cur="GO"><div class="ph quad"><img src="h02-1.jpg" alt="닥터지바고 타이틀 스틸"><img src="h02-2.jpg" alt="팔아야귀국 방송 화면"><img src="h02-3.jpg" alt="신대동여지도 타이틀 스틸"><img src="h02-4.jpg" alt="길길이 다시 산다 방송 화면"></div><p>02 / BROADCAST OAP</p></a>
+    <a class="tile" href="#work" data-f="motion" data-cur="GO"><div class="ph"><img src="p02.jpg" alt="WAVVE AI 홍보 영상의 수달 리포터"></div><p>03 / AI WORKFLOW</p></a>
   </div>
   <div class="hero-foot"><p>박지숙 &nbsp;/&nbsp; 모션그래퍼 포트폴리오</p><p class="hint">글자 위로 커서를 굴려 보세요. 눌러도 됩니다.</p></div>
 </header>
@@ -368,7 +368,7 @@ const esc=s=>s.replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&qu
 
 /* ---------- 워크 그리드 ---------- */
 const grid=$('#grid'),chips=$('#chips');
-grid.innerHTML=P.map((p,i)=>`<a class="card" href="#p${id2(i)}" data-cat="${p.c}" data-cur="VIEW"><span class="card-in pop">${p.q?`<span class="card-img quad">${p.q.map((f,j)=>`<img loading="lazy" src="img/${f}" alt="${esc(p.k)} 배너 ${j+1}">`).join('')}</span>`:`<span class="card-img" style="display:block"><img loading="lazy" src="img/p${id2(i)}.jpg" alt="${esc(p.k)} 대표 이미지"></span>`}<span class="card-meta"><span class="num">${id2(i)}</span><span class="tt"><h3>${esc(p.t)}</h3><p>${esc(p.k)}</p></span><span class="tag">${esc(p.g.toUpperCase())}</span></span></span></a>`).join('');
+grid.innerHTML=P.map((p,i)=>`<a class="card" href="#p${id2(i)}" data-cat="${p.c}" data-cur="VIEW"><span class="card-in pop">${p.q?`<span class="card-img quad">${p.q.map((f,j)=>`<img loading="lazy" src="${f}" alt="${esc(p.k)} 배너 ${j+1}">`).join('')}</span>`:`<span class="card-img" style="display:block"><img loading="lazy" src="p${id2(i)}.jpg" alt="${esc(p.k)} 대표 이미지"></span>`}<span class="card-meta"><span class="num">${id2(i)}</span><span class="tt"><h3>${esc(p.t)}</h3><p>${esc(p.k)}</p></span><span class="tag">${esc(p.g.toUpperCase())}</span></span></span></a>`).join('');
 chips.innerHTML=CATS.map(([k,l])=>`<button class="chip" type="button" data-k="${k}" aria-pressed="${k==='all'}">${l}<small>${k==='all'?P.length:P.filter(p=>p.c===k).length}</small></button>`).join('');
 const cards=$$('.card',grid);
 const PAT=[7,5,5,7,6,6,4,4,4],LAG=[.35,.85,.55];
@@ -397,8 +397,8 @@ function render(i){const p=P[i],n=id2(i),pv=(i+P.length-1)%P.length,nx=(i+1)%P.l
   <h4>${p.type} PROJECT</h4><div class="roles">${p.r.map(([w,l])=>`<div class="role"><b>${w}%</b><span>${esc(l)}</span><i><u style="--w:${w}%"></u></i></div>`).join('')}</div>
   ${p.s?`<div class="stats">${p.s.map(([b,l])=>`<div><b>${esc(b)}</b><span>${esc(l)}</span></div>`).join('')}</div>`:''}
   <h4>${p.c==='design'&&i===25?'MATERIALS':'TOOLS'}</h4><div class="tl">${p.tools.map(t=>`<span>${t}</span>`).join('')}</div></div>
-  <div class="big"><img src="img/p${n}.jpg" alt="${esc(p.k)} 대표 이미지">${VIM[n]?(canEmbed?`<button class="play" type="button" data-v="${VIM[n]}" data-cur="PLAY" aria-label="영상 재생"><span></span></button>`:`<a class="play" href="https://vimeo.com/${VIM[n]}" target="_blank" rel="noopener" data-cur="VIMEO" aria-label="Vimeo에서 영상 보기"><span></span></a>`):''}</div></div>
-  <div class="gal">${Array.from({length:p.n},(_,j)=>`<img src="img/p${n}-${j+1}.jpg" alt="${esc(p.k)} 스틸 ${j+1}">`).join('')}</div></div>
+  <div class="big"><img src="p${n}.jpg" alt="${esc(p.k)} 대표 이미지">${VIM[n]?(canEmbed?`<button class="play" type="button" data-v="${VIM[n]}" data-cur="PLAY" aria-label="영상 재생"><span></span></button>`:`<a class="play" href="https://vimeo.com/${VIM[n]}" target="_blank" rel="noopener" data-cur="VIMEO" aria-label="Vimeo에서 영상 보기"><span></span></a>`):''}</div></div>
+  <div class="gal">${Array.from({length:p.n},(_,j)=>`<img src="p${n}-${j+1}.jpg" alt="${esc(p.k)} 스틸 ${j+1}">`).join('')}</div></div>
   <div class="sh-nav"><a href="#p${id2(pv)}"><small>← PREV ${id2(pv)}</small><strong>${esc(P[pv].t)}</strong></a><a href="#p${id2(nx)}"><small>NEXT ${id2(nx)} →</small><strong>${esc(P[nx].t)}</strong></a></div>`;
   const gal=$('.gal',shBody),ims=$$('img',gal);let left=ims.length,mn=300;
   ims.forEach(im=>{const done=()=>{if(im.naturalHeight)mn=Math.min(mn,im.naturalHeight);if(--left<=0)gal.style.setProperty('--gh',Math.max(110,mn)+'px')};im.complete?done():(im.onload=im.onerror=done)});
