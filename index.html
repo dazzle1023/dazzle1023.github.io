@@ -94,7 +94,7 @@ nav .links{display:flex;gap:clamp(14px,2.4vw,34px)}
     <a class="tile" href="#work" data-f="broadcast" data-cur="GO"><div class="ph quad"><img src="h02-1.jpg" alt="닥터지바고 타이틀 스틸"><img src="h02-2.jpg" alt="팔아야귀국 방송 화면"><img src="h02-3.jpg" alt="신대동여지도 타이틀 스틸"><img src="h02-4.jpg" alt="길길이 다시 산다 방송 화면"></div><p>02 / BROADCAST OAP</p></a>
     <a class="tile" href="#work" data-f="motion" data-cur="GO"><div class="ph"><img src="p02.jpg" alt="WAVVE AI 홍보 영상의 수달 리포터"></div><p>03 / AI WORKFLOW</p></a>
   </div>
-  <div class="hero-foot"><p>박지숙 &nbsp;/&nbsp; 모션그래퍼 포트폴리오</p><p class="hint">글자 위로 커서를 굴려 보세요. 눌러도 됩니다.</p></div>
+  <div class="hero-foot"><p>박지숙 &nbsp;/&nbsp; 모션그래퍼 포트폴리오</p></div>
 </header>
 
 <style>
@@ -103,6 +103,8 @@ nav .links{display:flex;gap:clamp(14px,2.4vw,34px)}
 .mq-in{transform:skewX(calc(var(--sv,0) * -.35deg));display:flex}
 .mq span{font-family:var(--display);font-weight:800;font-size:clamp(22px,3.2vw,46px);letter-spacing:-.02em;padding-right:.5em;white-space:nowrap}
 .mq i{font-style:normal;color:var(--violet);padding-right:.5em}
+.mq i svg{display:block;width:.58em;height:.58em;margin-top:.1em;fill:none;stroke:currentColor;stroke-width:7;stroke-linecap:round}
+.mq i{font-size:clamp(22px,3.2vw,46px)}
 @keyframes mq{to{transform:translateX(-50%)}}
 </style>
 <div class="mq" aria-hidden="true"><div class="mq-in"><div class="mq-track" id="mqTrack"></div></div></div>
@@ -257,9 +259,9 @@ footer p:first-child{margin-left:-.75px}@media (max-width:820px){.ct{grid-templa
     <div class="mail"><small>E-MAIL</small><strong id="mailTxt">dazzle1023@naver.com</strong>
       <div class="row"><button id="copyMail" type="button" data-copy="dazzle1023@naver.com">주소 복사</button><a class="btn" href="mailto:dazzle1023@naver.com">메일 쓰기</a></div></div>
     <div class="mail"><small>VIMEO</small><strong>vimeo.com/dazzle1023</strong>
-      <div class="row"><button type="button" data-copy="https://vimeo.com/dazzle1023">주소 복사</button><a class="btn" href="https://vimeo.com/dazzle1023" target="_blank" rel="noopener">바로가기 ↗</a></div></div>
+      <div class="row"><button type="button" data-copy="https://vimeo.com/dazzle1023">주소 복사</button><a class="btn" href="https://vimeo.com/dazzle1023" target="_blank" rel="noopener">바로가기 ↗︎</a></div></div>
     <div class="mail"><small>INSTAGRAM</small><strong>instagram.com/_dazzle_ing</strong>
-      <div class="row"><button type="button" data-copy="https://instagram.com/_dazzle_ing">주소 복사</button><a class="btn" href="https://instagram.com/_dazzle_ing" target="_blank" rel="noopener">바로가기 ↗</a></div></div>
+      <div class="row"><button type="button" data-copy="https://instagram.com/_dazzle_ing">주소 복사</button><a class="btn" href="https://instagram.com/_dazzle_ing" target="_blank" rel="noopener">바로가기 ↗︎</a></div></div>
   </div>
   <footer><p>© 2026 Jisook Park · 박지숙</p><p>Motion in play.</p></footer>
 </section>
@@ -411,7 +413,7 @@ const esc=s=>s.replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&qu
 
 /* ---------- 마퀴 ---------- */
 {const w=['2D/3D Motion Graphics','Broadcast OAP','Visual Branding','Live-Action','AI Workflow','Game Marketing'];
- const h=w.map(x=>`<span>${x}</span><i>✳</i>`).join('');$('#mqTrack').innerHTML=h+h+h+h;}
+ const h=w.map(x=>`<span>${x}</span><i><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4v92M4 50h92M17.5 17.500l65 65M82.500 17.500l-65 65"/></svg></i>`).join('');$('#mqTrack').innerHTML=h+h+h+h;}
 
 /* ---------- 워크 그리드 ---------- */
 const grid=$('#grid'),chips=$('#chips');
@@ -486,7 +488,7 @@ new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){const r=e.t
 
 /* ---------- 커서 블롭 ---------- */
 const cu=$('#cur'),cl=$('.lab',cu),cdot=$('.dot',cu);let cx=innerWidth/2,cy=innerHeight/2,cs=1,cv=0,ct=1,seen=false;
-addEventListener('pointerover',e=>{const t=e.target.closest&&e.target.closest('[data-cur]');if(t){ct=.55;const w=t.dataset.cur;cl.textContent=w+(/^(VIEW|GO|VIMEO|OPEN)$/.test(w)?' ↗':'');cu.classList.add('big')}else{ct=e.target.closest&&e.target.closest('a,button')?1.7:1;cu.classList.remove('big')}});
+addEventListener('pointerover',e=>{const t=e.target.closest&&e.target.closest('[data-cur]');if(t){ct=.55;const w=t.dataset.cur;cl.textContent=w+(/^(VIEW|GO|VIMEO|OPEN)$/.test(w)?' ↗︎':'');cu.classList.add('big')}else{ct=e.target.closest&&e.target.closest('a,button')?1.7:1;cu.classList.remove('big')}});
 
 /* ---------- 별 ---------- */
 const burst=$('#burst svg');let ba=0,bv=0;
