@@ -44,6 +44,7 @@ h1,h2,h3{font-family:var(--display);font-weight:800;line-height:.92;letter-spaci
 #cur{position:fixed;left:0;top:0;width:0;height:0;pointer-events:none;z-index:90;display:none;will-change:transform}
 #cur .dot{position:absolute;left:-7px;top:-7px;width:14px;height:14px;border-radius:50%;background:var(--violet);will-change:transform}
 #cur .lab{position:absolute;left:0;bottom:15px;white-space:nowrap;padding:8px 13px;border-radius:99px;background:rgba(10,10,11,.8);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.24);color:#fff;font:700 11px/1 var(--display);letter-spacing:.09em;transform-origin:50% 100%;transform:translateX(-50%) scale(.4);opacity:0;transition:transform var(--spring-d) var(--spring),opacity .16s}
+#cur .lab svg{display:inline-block;width:.68em;height:.68em;margin-left:.5em;vertical-align:baseline;fill:none;stroke:currentColor;stroke-width:1.700}
 #cur.big .lab{transform:translateX(-50%) scale(1);opacity:1}
 #cur.dn .lab{bottom:auto;top:15px;transform-origin:50% 0}
 @media (hover:hover) and (pointer:fine){#cur{display:block}}
@@ -376,7 +377,7 @@ if(window.CSS&&CSS.supports&&CSS.supports('transition-timing-function','linear(0
 const CATS=[['all','All'],['motion','Selected motion'],['game','Game marketing'],['broadcast','Broadcast & brand'],['design','Design & illustration']];
 const AE='After Effects',PS='Photoshop',AI='Illustrator',C4='Cinema 4D';
 const P=[
-{c:'motion',t:'Find your brave',k:'쿠키런 × 캐스퍼 프로모션',g:'IP Collaboration',n:4,type:'TEAM',r:[[100,'기획 · 모션 · 3D · 사운드 편집']],tools:[AE,'Blender'],idea:'동료가 그린 쿠키 일러스트를 바탕으로 스토리보드를 구성했습니다. 캐스퍼가 한 바퀴 도는 컷은 Blender로 구현하고, 노움의 회전 동작을 다음 장면의 전환으로 이어 붙였습니다. 본편과 팝업 현장의 모니터 영상까지 제작했습니다.',s:[['2D → 3D','차량의 360° 회전을 Blender로 구현']]},
+{c:'motion',t:'Find your brave',k:'쿠키런 × 캐스퍼 프로모션',g:'IP Collaboration',n:4,type:'TEAM',r:[[100,'기획 · 모션 · 3D · 사운드 편집']],tools:[AE,'Blender'],idea:'동료가 그린 쿠키 일러스트를 바탕으로 스토리보드를 구성했습니다. 캐스퍼가 한 바퀴 도는 컷은 Blender로 구현하고, 노움의 회전 동작을 다음 장면의 전환으로 이어 붙였습니다. 본편과 팝업 현장의 모니터 영상까지 제작했습니다.',s:[['2D → 3D','차량의 360° 회전과 캐릭터를 Blender 3D로 구현']]},
 {c:'motion',t:'WAVVE ad film',k:'WAVVE AI 스트리밍 홍보 영상',g:'Generative AI',n:4,type:'SOLO',r:[[100,'모션 · 사운드 편집 (내용 기획을 제외한 제작 전체 과정 단독 담당)']],tools:['Seedance','Gemini',AE],idea:'마이크를 든 수달 리포터가 버스와 골프장을 오가며 시청자에게 말을 겁니다. 레트로 TV 인터뷰 형식을 빌려, 보고 싶은 장면을 요청하는 웨이브 골프의 AI 스트리밍 기능을 소개했습니다. Gemini로 이미지를 준비하고 Seedance로 영상 소스를 생성한 뒤 After Effects로 마무리했습니다.'},
 {c:'motion',t:'Dr. Zhivago',k:'채널A 프로그램 OAP 리뉴얼 · 닥터지바고',g:'Broadcast OAP',n:4,type:'SOLO',r:[[100,'기획 · 일러스트 · 모션 · 3D 캐릭터 제작']],tools:[C4,AI,AE],idea:'‘내 집 안의 주치의’를 떠올릴 수 있도록 십자가를 단순한 면으로 나누고 집 모양에 연결했습니다. 따뜻한 색의 일러스트 위에 진료하고 연구하는 의사 캐릭터를 3D로 제작해 타이틀의 이야기를 완성했습니다.'},
 {c:'motion',t:'Home shopping game show',k:'채널A 프로그램 OAP · 팔아야귀국',g:'Broadcast OAP',n:4,type:'TEAM',r:[[100,'기획 · 일러스트 · 모션 · 3D · 사운드 편집'],[50,'캐릭터 · 오브제 디자인']],tools:[C4,AI,AE],idea:'해외 홈쇼핑을 무대로 한 대결을 게임 UI로 풀었습니다. 지석진과 이특을 두 팀의 캐릭터로 만들고, 팀 컬러와 게임 이펙트를 타이틀·상용 CG·엔딩에 적용했습니다.'},
@@ -438,7 +439,7 @@ chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)filter
 $$('.tile').forEach(t=>t.addEventListener('click',()=>filter(t.dataset.f)));
 
 /* ---------- 프로젝트 시트 ---------- */
-const sheet=$('#sheet'),shBody=$('#shBody');let cur=-1,lastFocus=null;
+const sheet=$('#sheet'),shBody=$('#shBody');let cur=-1,lastFocus=null;let vStop=null;function stopVid(){if(vStop){const f=vStop;vStop=null;f()}}
 function render(i){const p=P[i],n=id2(i),pv=(i+P.length-1)%P.length,nx=(i+1)%P.length;
   $('#shTag').textContent=`${n} / ${p.g.toUpperCase()}`;
   shBody.innerHTML=`<div class="sh-body in"><h2 id="shTitle">${esc(p.t)}</h2><p class="sh-kr">${esc(p.k)}</p>
@@ -453,12 +454,12 @@ function render(i){const p=P[i],n=id2(i),pv=(i+P.length-1)%P.length,nx=(i+1)%P.l
   const gal=$('.gal',shBody),ims=gal?$$('img',gal):[];let left=ims.length,mn=300;
   ims.forEach(im=>{const done=()=>{if(im.naturalHeight)mn=Math.min(mn,im.naturalHeight);if(--left<=0)gal.style.setProperty('--gh',Math.max(110,mn)+'px')};im.complete?done():(im.onload=im.onerror=done)});
   sheet.scrollTop=0;cur=i;watch($$('.sh-sec',shBody))}
-function openSheet(i){if(cur<0)lastFocus=document.activeElement;render(i);sheet.classList.add('open');root.style.overflow='hidden';sheet.focus({preventScroll:true})}
-function closeSheet(){if(cur<0)return;cur=-1;sheet.classList.remove('open');root.style.overflow='';try{history.pushState(null,'',location.pathname+location.search)}catch(e){}if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true})}
-function route(){const m=/^#p(\d\d)$/.exec(location.hash);if(m&&P[+m[1]-1])openSheet(+m[1]-1);else if(cur>=0){cur=-1;sheet.classList.remove('open');root.style.overflow=''}}
+function openSheet(i){stopVid();if(cur<0)lastFocus=document.activeElement;render(i);sheet.classList.add('open');root.style.overflow='hidden';sheet.focus({preventScroll:true})}
+function closeSheet(){if(cur<0)return;cur=-1;stopVid();sheet.classList.remove('open');root.style.overflow='';try{history.pushState(null,'',location.pathname+location.search)}catch(e){}if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true})}
+function route(){const m=/^#p(\d\d)$/.exec(location.hash);if(m&&P[+m[1]-1])openSheet(+m[1]-1);else if(cur>=0){cur=-1;stopVid();sheet.classList.remove('open');root.style.overflow=''}}
 addEventListener('hashchange',route);route();
 $('#shClose').addEventListener('click',closeSheet);
-shBody.addEventListener('click',e=>{const b=e.target.closest('button.play');if(!b)return;const [vid,h]=b.dataset.v.split('/');const f=document.createElement('iframe');f.src='https://player.vimeo.com/video/'+vid+'?autoplay=1&title=0&byline=0&portrait=0'+(h?'&h='+h:'');f.allow='autoplay; fullscreen; picture-in-picture';f.allowFullscreen=true;f.title='프로젝트 영상';b.parentNode.replaceChildren(f)});
+shBody.addEventListener('click',e=>{const b=e.target.closest('button.play');if(!b)return;const [vid,h]=b.dataset.v.split('/');const f=document.createElement('iframe');f.src='https://player.vimeo.com/video/'+vid+'?autoplay=1&title=0&byline=0&portrait=0'+(h?'&h='+h:'');f.allow='autoplay; fullscreen; picture-in-picture';f.allowFullscreen=true;f.title='프로젝트 영상';stopVid();const box=b.parentNode,keep=[...box.childNodes];box.replaceChildren(f);const io=new IntersectionObserver(es=>{if(!es[es.length-1].isIntersecting&&!document.fullscreenElement&&!document.webkitFullscreenElement)stopVid()});io.observe(box);vStop=()=>{io.disconnect();box.replaceChildren(...keep)}});
 addEventListener('keydown',e=>{if(cur<0)return;if(e.key==='Escape')closeSheet();if(e.key==='ArrowRight')location.hash='p'+id2((cur+1)%P.length);if(e.key==='ArrowLeft')location.hash='p'+id2((cur+P.length-1)%P.length)});
 
 /* ---------- 메일 복사 ---------- */
@@ -488,7 +489,7 @@ new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){const r=e.t
 
 /* ---------- 커서 블롭 ---------- */
 const cu=$('#cur'),cl=$('.lab',cu),cdot=$('.dot',cu);let cx=innerWidth/2,cy=innerHeight/2,cs=1,cv=0,ct=1,seen=false;
-addEventListener('pointerover',e=>{const t=e.target.closest&&e.target.closest('[data-cur]');if(t){ct=.55;const w=t.dataset.cur;cl.textContent=w+(/^(VIEW|GO|VIMEO|OPEN)$/.test(w)?' ↗︎':'');cu.classList.add('big')}else{ct=e.target.closest&&e.target.closest('a,button')?1.7:1;cu.classList.remove('big')}});
+addEventListener('pointerover',e=>{const t=e.target.closest&&e.target.closest('[data-cur]');if(t){ct=.55;const w=t.dataset.cur;cl.textContent=w;if(/^(VIEW|GO|VIMEO|OPEN)$/.test(w))cl.insertAdjacentHTML('beforeend','<svg viewBox="0.6 0.35 9.05 9.05" aria-hidden="true"><path d="M1.200 8.800 8.800 1.200M2.800 1.200h6v6"/></svg>');cu.classList.add('big')}else{ct=e.target.closest&&e.target.closest('a,button')?1.7:1;cu.classList.remove('big')}});
 
 /* ---------- 별 ---------- */
 const burst=$('#burst svg');let ba=0,bv=0;
